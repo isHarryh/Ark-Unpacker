@@ -4,7 +4,7 @@ Additional Documentation for ArkUnpacker
 
 > **Note:**  
 > - Please use this tool within reasonable limits. Under the BSD 3-Clause License, the author is not responsible for any infringement caused by illegal use of unpacked resources.
-> - The following content is compiled against **Arknights CN Android `v2.7.91` (`V078`, Oct 2026)**. Exact filenames and locations may vary slightly across client versions and servers (e.g., Global/JP/KR).
+> - The following content is compiled against **Arknights CN Android `v2.8.01` (`V080`, Dec 2026)**. Exact filenames and locations may vary slightly across client versions and servers (e.g., Global/JP/KR).
 > - All content in this document is for reference purposes only. Please cite the source if you wish to copy it.
 
 <!-- spell-checker: disable -->
@@ -14,7 +14,7 @@ Additional Documentation for ArkUnpacker
 Contents stored under the resource root directory (**Android**):
 
 **Android**  
-├─`*.idx` / Resource manifest index (e.g., `8a782b75e777e72970434663bbc18095.idx`)  
+├─`*.idx` / Resource manifest index (e.g., `fbf3d0097cb850f8ac5a823ff6cb20eb.idx`)  
 ├─`[uc]lipsync.ab` / Lip-sync baked data for character voices  
 ├─`[uc]shaders.ab` / Core & AVG shaders  
 ├─`[uc]uishaders.ab` / UI shaders & shader variants  
@@ -62,7 +62,7 @@ There are many resource entries. You can use your browser or editor's search fun
 
 ### Activity
 
-- `activity/[uc]act{xxx}.ab` UI and assets for a specific event (e.g., `[uc]act1museum.ab`, `[uc]act3break.ab`, `[uc]act52side.ab`, `[uc]multiv3.ab`, `[uc]vecbreakv2.ab`)  
+- `activity/[uc]act{xxx}.ab` UI and assets for a specific event (e.g., `[uc]act1museum.ab`, `[uc]act3autochess.ab`, `[uc]act55side.ab`, `[uc]multiv3.ab`, `[uc]vecbreakv2.ab`)  
 - `activity/commonassets.ab` Common event item icons and shared assets  
 
 ---
@@ -116,15 +116,16 @@ Assets for **Arkvent** (the 3D interactive exploration mode used in events such 
 - `arts/effects/` Map & screen visual effects (`[pack]map.ab`, `[pack]screen.ab`)  
 
 **UI Art & Previews (`arts/ui/`)**
-- `arts/ui/stage_mappreview_h2_{stage}_0.ab` Stage map preview thumbnails (main, side stories, IS, annihilation, etc.)  
+- `arts/ui/stage_mappreview_h2_{stage}_0.ab`, `arts/ui/stage/mappreviews/{stage}.ab` Stage map preview thumbnails (main, side stories, IS, annihilation, etc.)  
 - `arts/ui/[uc]campaign.ab` Annihilation stage icons  
 - `arts/ui/[uc]climbtower.ab` Stationary Security Service stage button hub  
 - `arts/ui/[uc]crisisv1.ab`, `arts/ui/[uc]crisisv2.ab` Contingency Contract UI art  
+- `arts/ui/[uc]openserver.ab`, `arts/ui/[uc]shop.ab`, `arts/ui/[uc]specified6gachapool.ab` New player, store & selector headhunting UI art  
 - `arts/ui/[pack]skinres.ab` Outfit brand/UI art  
 - `arts/ui/homebackground/` Home screen background illustrations & hubs  
 - `arts/ui/hometheme/` Home screen theme assets (`[uc]tm_*.ab`)  
 - `arts/ui/namecardskin/` Profile namecard theme skins (`[uc]nc_*.ab`)  
-- `arts/ui/artgallery/`, `arts/ui/artmagazine/` Art gallery & magazine collection assets  
+- `arts/ui/artgallery/`, `arts/ui/artmagazine/`, `arts/ui/cggallery/` Art gallery, magazine & CG gallery collection assets  
 - `arts/ui/storyreview/` Story review hubs & covers  
 - `arts/ui/uniequip*/` Operator module UI art & sprite hubs  
 - `arts/ui/specialoperator/` Special operator UI effects & assets  
@@ -134,7 +135,9 @@ Assets for **Arkvent** (the 3D interactive exploration mode used in events such 
 ### Audio
 
 - `audio/[uc]profiles.ab` Audio spatial blend & mixer profiles  
+- `audio/autochess_skin_se/` Stronghold Protocol skin/variant SFX  
 - `audio/custom_se/` Mode/event-specific custom SFX (e.g., `act1autochess.ab`)  
+- `audio/persist_se/` Persistent & shared SFX  
 - `audio/sound_beta_2/music/` Background music & event tracks  
 - `audio/sound_beta_2/player/` Operator combat SFX  
 - `audio/sound_beta_2/enemy/` Enemy SFX (plus `enmy_snd_atk_{x}.ab`, `enmy_snd_imp_{x}.ab`, `enmy_snd_skill_{x}.ab`)  
@@ -288,7 +291,7 @@ Shared referenced assets used across multiple bundles:
 ### Spritepack
 
 > **Tip:**  
-> For simplicity, suffixes such as `_h1_0`, `_h2_0`, `_0`, `_1`, etc. are omitted or written as `{x}` below. Note that **item icons** (`arts/ui_item_icons_{x}.ab`), **loading screens** (`arts/loadingillusts_{x}.ab`), and **stage map previews** (`arts/ui/stage_mappreview_*`) are located under `arts/` rather than `spritepack/`.
+> For simplicity, suffixes such as `_h1_0`, `_h2_0`, `_0`, `_1`, etc. are omitted or written as `{x}` below. Note that **item icons** (`arts/ui_item_icons_{x}.ab`), **loading screens** (`arts/loadingillusts_{x}.ab`), and **stage map previews** (`arts/ui/stage_mappreview_*`, `arts/ui/stage/mappreviews/*`) are located under `arts/` rather than `spritepack/`.
 
 **Portraits & Avatars**
 - `spritepack/char_portrait_{x}.ab` Operator half-body portraits  
@@ -363,7 +366,7 @@ Shared referenced assets used across multiple bundles:
 - `spritepack/ui_key_item_unlock_img_{x}.ab` Key item unlock images  
 - `spritepack/ui_special_story_panel_img_{x}.ab` Special story panel images  
 - `spritepack/ui_training_camp_stage*.ab` Training camp stage icons  
-- `spritepack/ui_mail_back_0.ab`, `ui_background_item_icon_0.ab`, `item_*_img_h2_0.ab`, `open_server_task_bkg_h1_0.ab` Misc UI backgrounds & voucher images  
+- `spritepack/ui_mail_back_0.ab`, `ui_background_item_icon_0.ab`, `item_*_img_h2_0.ab` Misc UI backgrounds & voucher images  
 
 ---
 
@@ -374,7 +377,7 @@ Shared referenced assets used across multiple bundles:
 - `ui/activity/` Event-specific UI  
 - `ui/archivedynamiccomponent/` Dynamic archive components for past side stories  
 - `ui/arkodc/` ArkODC event exploration UI (`ark_odc_*`)  
-- `ui/autochess/` Stronghold Protocol (auto-chess) mode UI  
+- `ui/autochess/` Stronghold Protocol (auto-chess) mode & variant skin UI (`autochessvariantskin/`)  
 - `ui/bossrush/` Trials for Navigator (Boss Rush) battle UI  
 - `ui/character/`, `ui/characterinfo/`, `ui/characterpotential/`, `ui/characterrepo/` Operator detail, promotion, potential, and roster animations  
 - `ui/configs/` Dynamic UI page & state configs  
@@ -393,13 +396,12 @@ Shared referenced assets used across multiple bundles:
 - `ui/levelrelatedcameraplugin/` Stage camera plugins  
 - `ui/luaui/wardrobe/` Outfit wardrobe Lua UI  
 - `ui/mainmapdecro/` Main story map decorations  
-- `ui/medal/` Medal set display & DIY frame UI  
+- `ui/medal/` Medal set display, layout & DIY frame UI (`medalcolumn/`, `medalgrid/`, `sidebar/`)  
 - `ui/mission/`, `ui/missionarchive/` Mission dialogs & archives  
-- `ui/openserver/` New player / server launch event UI  
-- `ui/operation/[uc]returning.ab` Returning player event UI  
+- `ui/operation/[uc]openserverv3.ab`, `ui/operation/[uc]returning.ab` New player / server launch & returning player event UI  
 - `ui/pages/` General top-level UI pages  
 - `ui/playeravatar/` Player avatar selection & display UI  
-- `ui/retro/` Retro event squad home plugins  
+- `ui/retro/` Retro event squad home & template trap plugins (`templatetrap/`)  
 - `ui/rglktopic/`, `ui/roguelike.ab` Integrated Strategies topic & main UI  
 - `ui/sandboxperm/`, `ui/sandboxv2/`, `ui/sandboxv3/` Reclamation Algorithm UI  
 - `ui/skillrange/` Skill attack range indicator UI  
@@ -417,7 +419,7 @@ Shared referenced assets used across multiple bundles:
 - `ui/[uc]bossrush.ab`, `ui/[uc]campaign.ab`, `ui/[uc]climbtower.ab`, `ui/[uc]crisisv2.ab` Trials for Navigator, Annihilation, SSS & Contingency Contract UI  
 - `ui/[uc]charsortfilter.ab`, `ui/[uc]choosechar.ab`, `ui/[uc]squad.ab`, `ui/[uc]stage.ab` Squad, filter & stage UI  
 - `ui/[uc]common.ab`, `ui/[uc]home.ab`, `ui/[uc]itemrepo.ab`, `ui/[uc]shop.ab`, `ui/[uc]pc.ab` Common, home, depot, shop & PC client UI  
-- `ui/[uc]namecardv2.ab`, `ui/[uc]socialcardalbum.ab`, `ui/[uc]birthday.ab` Profile namecard, album & birthday UI  
+- `ui/[uc]arknews.ab`, `ui/[uc]birthday.ab`, `ui/[uc]namecardv2.ab`, `ui/[uc]ordergainitem.ab`, `ui/[uc]socialcardalbum.ab` Rhodes Island Dynamic Channel, birthday, profile namecard, item order & album UI  
 - `ui/[uc]roguelikeentry.ab`, `ui/[uc]sandboxpermentry.ab` Integrated Strategies & Reclamation Algorithm entry UI  
 - `ui/[uc]anniv7thmainline.ab`, `ui/[uc]fifthannivmainline.ab`, `ui/[uc]cars.ab`, `ui/[uc]carving.ab`, `ui/[uc]deepsea.ab`, `ui/[uc]dossolesholiday.ab`, `ui/[uc]guntask.ab`, `ui/[uc]informant.ab`, `ui/[uc]mixstory.ab`, `ui/[uc]monopoly.ab`, `ui/[uc]recalrune.ab`, `ui/[uc]rhine.ab`, `ui/[uc]siracusamap.ab`, `ui/[uc]specialoperator.ab`, `ui/[uc]tuning.ab`, `ui/[uc]vasebreaker.ab` Event & special mechanic UI  
 - `ui/zonemap_{x}.ab` Main story zone map backgrounds (`0`–`3`, `misc`)  

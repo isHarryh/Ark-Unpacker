@@ -4,7 +4,7 @@ ArkUnpacker附加说明文档
 
 > **注意：**  
 > - 请在合理范围内使用本程序。根据 BSD 3-Clause 许可证，对于非法使用本程序解包出来的资源造成的侵权行为，作者不承担相应责任。
-> - 以下内容基于 **《明日方舟》国服 Android `v2.7.91`（`V078`，2026年10月）** 整理，不同客户端版本与区服（如国际服/日服/韩服）的文件名与路径可能略有差异。
+> - 以下内容基于 **《明日方舟》国服 Android `v2.8.01`（`V080`，2026年12月）** 整理，不同客户端版本与区服（如国际服/日服/韩服）的文件名与路径可能略有差异。
 > - 本文档内所有内容仅供参考，如需转载请注明出处。
 
 <!-- spell-checker: disable -->
@@ -14,7 +14,7 @@ ArkUnpacker附加说明文档
 资源根目录（**Android**）下的子目录与文件说明：
 
 **Android**  
-├─`*.idx` / 资源清单索引（如 `8a782b75e777e72970434663bbc18095.idx`）  
+├─`*.idx` / 资源清单索引（如 `fbf3d0097cb850f8ac5a823ff6cb20eb.idx`）  
 ├─`[uc]lipsync.ab` / 角色语音口型同步烘焙数据  
 ├─`[uc]shaders.ab` / 核心与剧情（AVG）着色器  
 ├─`[uc]uishaders.ab` / UI 着色器与着色器变体  
@@ -62,7 +62,7 @@ ArkUnpacker附加说明文档
 
 ### Activity
 
-- `activity/[uc]act{xxx}.ab` 特定活动的界面与资源（如 `[uc]act1museum.ab`、`[uc]act3break.ab`、`[uc]act52side.ab`、`[uc]multiv3.ab`、`[uc]vecbreakv2.ab`）  
+- `activity/[uc]act{xxx}.ab` 特定活动的界面与资源（如 `[uc]act1museum.ab`、`[uc]act3autochess.ab`、`[uc]act55side.ab`、`[uc]multiv3.ab`、`[uc]vecbreakv2.ab`）  
 - `activity/commonassets.ab` 活动通用道具图标与共享素材  
 
 ---
@@ -116,15 +116,16 @@ ArkUnpacker附加说明文档
 - `arts/effects/` 地图与屏幕视觉特效（`[pack]map.ab`、`[pack]screen.ab`）  
 
 **UI 美术与关卡预览（`arts/ui/`）**
-- `arts/ui/stage_mappreview_h2_{stage}_0.ab` 关卡地图预览缩略图（主线、支线、集成战略、剿灭作战等）  
+- `arts/ui/stage_mappreview_h2_{stage}_0.ab`、`arts/ui/stage/mappreviews/{stage}.ab` 关卡地图预览缩略图（主线、支线、集成战略、剿灭作战等）  
 - `arts/ui/[uc]campaign.ab` 剿灭作战关卡图标  
 - `arts/ui/[uc]climbtower.ab` 保全派驻关卡按钮索引中心  
 - `arts/ui/[uc]crisisv1.ab`、`arts/ui/[uc]crisisv2.ab` 危机合约界面美术  
+- `arts/ui/[uc]openserver.ab`、`arts/ui/[uc]shop.ab`、`arts/ui/[uc]specified6gachapool.ab` 新人活动、采购中心与自选寻访 UI 美术  
 - `arts/ui/[pack]skinres.ab` 时装品牌与界面美术  
 - `arts/ui/homebackground/` 主界面背景插画与索引中心  
 - `arts/ui/hometheme/` 主界面主题皮肤资源（`[uc]tm_*.ab`）  
 - `arts/ui/namecardskin/` 个人名片主题皮肤（`[uc]nc_*.ab`）  
-- `arts/ui/artgallery/`、`arts/ui/artmagazine/` 美术陈列馆与画册收藏资源  
+- `arts/ui/artgallery/`、`arts/ui/artmagazine/`、`arts/ui/cggallery/` 美术陈列馆、画册与 CG 陈列馆收藏资源  
 - `arts/ui/storyreview/` 剧情回顾索引中心与封面  
 - `arts/ui/uniequip*/` 干员模组 UI 美术与图集索引中心  
 - `arts/ui/specialoperator/` 特限干员 UI 特效与资源  
@@ -134,7 +135,9 @@ ArkUnpacker附加说明文档
 ### Audio
 
 - `audio/[uc]profiles.ab` 音频空间混合与混音器配置  
+- `audio/autochess_skin_se/` 卫戍协议皮肤/变体音效  
 - `audio/custom_se/` 特定玩法/活动自定义音效（如 `act1autochess.ab`）  
+- `audio/persist_se/` 常驻与共享音效  
 - `audio/sound_beta_2/music/` 背景音乐（BGM）与活动曲目  
 - `audio/sound_beta_2/player/` 干员战斗音效  
 - `audio/sound_beta_2/enemy/` 敌人战斗音效（另含 `enmy_snd_atk_{x}.ab`、`enmy_snd_imp_{x}.ab`、`enmy_snd_skill_{x}.ab`）  
@@ -288,7 +291,7 @@ ArkUnpacker附加说明文档
 ### Spritepack
 
 > **提示：**  
-> 为简洁起见，下方省略或以 `{x}` 代替了诸如 `_h1_0`、`_h2_0`、`_0`、`_1` 等分包后缀。注意：**物品图标**（`arts/ui_item_icons_{x}.ab`）、**加载画面**（`arts/loadingillusts_{x}.ab`）和**关卡地图预览图**（`arts/ui/stage_mappreview_*`）已位于 `arts/` 下而非 `spritepack/`。
+> 为简洁起见，下方省略或以 `{x}` 代替了诸如 `_h1_0`、`_h2_0`、`_0`、`_1` 等分包后缀。注意：**物品图标**（`arts/ui_item_icons_{x}.ab`）、**加载画面**（`arts/loadingillusts_{x}.ab`）和**关卡地图预览图**（`arts/ui/stage_mappreview_*`、`arts/ui/stage/mappreviews/*`）已位于 `arts/` 下而非 `spritepack/`。
 
 **半身像与头像**
 - `spritepack/char_portrait_{x}.ab` 干员半身像  
@@ -363,7 +366,7 @@ ArkUnpacker附加说明文档
 - `spritepack/ui_key_item_unlock_img_{x}.ab` 关键道具解锁展示图  
 - `spritepack/ui_special_story_panel_img_{x}.ab` 特殊剧情面板插图  
 - `spritepack/ui_training_camp_stage*.ab` 训练营关卡图标  
-- `spritepack/ui_mail_back_0.ab`、`ui_background_item_icon_0.ab`、`item_*_img_h2_0.ab`、`open_server_task_bkg_h1_0.ab` 邮件底图、背景道具图标、兑换券与开服活动背景  
+- `spritepack/ui_mail_back_0.ab`、`ui_background_item_icon_0.ab`、`item_*_img_h2_0.ab` 邮件底图、背景道具图标与兑换券插图  
 
 ---
 
@@ -374,7 +377,7 @@ ArkUnpacker附加说明文档
 - `ui/activity/` 各活动专属 UI  
 - `ui/archivedynamiccomponent/` 往期支线活动动态档案组件  
 - `ui/arkodc/` 活动探索交互 UI（`ark_odc_*`）  
-- `ui/autochess/` 卫戍协议（自走棋）玩法 UI  
+- `ui/autochess/` 卫戍协议（自走棋）玩法与变体皮肤 UI（`autochessvariantskin/`）  
 - `ui/bossrush/` 引航者试炼（Boss Rush）战斗 UI  
 - `ui/character/`、`ui/characterinfo/`、`ui/characterpotential/`、`ui/characterrepo/` 干员详情、精英化、潜能与列表动画  
 - `ui/configs/` 动态 UI 页面与状态配置  
@@ -393,13 +396,12 @@ ArkUnpacker附加说明文档
 - `ui/levelrelatedcameraplugin/` 关卡镜头插件  
 - `ui/luaui/wardrobe/` 时装衣柜 Lua UI  
 - `ui/mainmapdecro/` 主线地图装饰  
-- `ui/medal/` 蚀刻章陈列与 DIY 卡槽 UI  
+- `ui/medal/` 蚀刻章陈列、版式与 DIY 卡槽 UI（`medalcolumn/`、`medalgrid/`、`sidebar/`）  
 - `ui/mission/`、`ui/missionarchive/` 任务弹窗与归档 UI  
-- `ui/openserver/` 新人/开服活动 UI  
-- `ui/operation/[uc]returning.ab` 玩家回归活动 UI  
+- `ui/operation/[uc]openserverv3.ab`、`ui/operation/[uc]returning.ab` 新人/开服与玩家回归活动 UI  
 - `ui/pages/` 通用顶层 UI 页面  
 - `ui/playeravatar/` 玩家头像选择与展示 UI  
-- `ui/retro/` 常驻回顾活动编队主页插件  
+- `ui/retro/` 常驻回顾活动编队主页与装置模板插件（`templatetrap/`）  
 - `ui/rglktopic/`、`ui/roguelike.ab` 集成战略各主题与主界面 UI  
 - `ui/sandboxperm/`、`ui/sandboxv2/`、`ui/sandboxv3/` 生息演算 UI  
 - `ui/skillrange/` 技能攻击范围指示器 UI  
@@ -417,7 +419,7 @@ ArkUnpacker附加说明文档
 - `ui/[uc]bossrush.ab`、`ui/[uc]campaign.ab`、`ui/[uc]climbtower.ab`、`ui/[uc]crisisv2.ab` 引航者试炼、剿灭作战、保全派驻与危机合约 UI  
 - `ui/[uc]charsortfilter.ab`、`ui/[uc]choosechar.ab`、`ui/[uc]squad.ab`、`ui/[uc]stage.ab` 编队、筛选与关卡页 UI  
 - `ui/[uc]common.ab`、`ui/[uc]home.ab`、`ui/[uc]itemrepo.ab`、`ui/[uc]shop.ab`、`ui/[uc]pc.ab` 通用、首页、仓库、商店与 PC 客户端 UI  
-- `ui/[uc]namecardv2.ab`、`ui/[uc]socialcardalbum.ab`、`ui/[uc]birthday.ab` 个人名片、收藏相册与生日祝贺 UI  
+- `ui/[uc]arknews.ab`、`ui/[uc]birthday.ab`、`ui/[uc]namecardv2.ab`、`ui/[uc]ordergainitem.ab`、`ui/[uc]socialcardalbum.ab` 罗德岛动态频道、生日祝贺、个人名片、道具获取顺序与收藏相册 UI  
 - `ui/[uc]roguelikeentry.ab`、`ui/[uc]sandboxpermentry.ab` 集成战略与生息演算入口 UI  
 - `ui/[uc]anniv7thmainline.ab`、`ui/[uc]fifthannivmainline.ab`、`ui/[uc]cars.ab`、`ui/[uc]carving.ab`、`ui/[uc]deepsea.ab`、`ui/[uc]dossolesholiday.ab`、`ui/[uc]guntask.ab`、`ui/[uc]informant.ab`、`ui/[uc]mixstory.ab`、`ui/[uc]monopoly.ab`、`ui/[uc]recalrune.ab`、`ui/[uc]rhine.ab`、`ui/[uc]siracusamap.ab`、`ui/[uc]specialoperator.ab`、`ui/[uc]tuning.ab`、`ui/[uc]vasebreaker.ab` 各类大型活动与特殊机制 UI  
 - `ui/zonemap_{x}.ab` 主线区域地图背景（`0`–`3`、`misc`）  
